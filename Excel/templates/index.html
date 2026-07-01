@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的合并工具</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: #f0f0f0; }
+        .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; cursor: pointer; margin-right: 10px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        #status { color: blue; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div style="width: 800px; margin: 0 auto;">
+        <h1>Excel合并统计工具</h1>
+        
+        <div class="card">
+            <h3>1. 上传文件</h3>
+            <div id="uploadZone" style="border: 2px dashed #999; padding: 30px; text-align: center; cursor: pointer;">
+                点击这里选择 Excel 文件
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+            <p id="fileNames"></p>
+            <button id="btnUpload" disabled>点我开始上传</button>
+        </div>
+
+        <div class="card">
+            <h3>2. 开始合并</h3>
+            <button id="btnMerge" disabled>点击合并文件</button>
+            <button id="btnClear">清空所有</button>
+            <div id="status">等待操作...</div>
+        </div>
+
+        <div id="resultSection" class="card" style="display:none;">
+            <h3>3. 处理结果</h3>
+            <p id="summaryBar"></p>
+            <a id="btnDownload" href="#" style="color: red; font-weight: bold; font-size: 1.2rem;"> 点击这里下载结果 Excel</a>
+            <div id="tableContainer" style="margin-top: 20px; overflow-x: auto;"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
